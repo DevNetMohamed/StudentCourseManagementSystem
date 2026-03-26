@@ -1,49 +1,59 @@
 #include "Student.h"
-#include "Person.h"
 
+Student::Student()
+    : Person("", ""), m_id(0), m_GPA(0.0) {
+}
 
+Student::Student(int id, double gpa, string name, string email)
+    : Person(name, email), m_id(id), m_GPA(gpa) {
+}
 
-	Student::Student(int id, double GPA, string name)
-		: Person(name, ""), m_id(id), m_GPA(GPA) 
-	{
-	}
+void Student::SetId(int id)
+{
+    m_id = id;
+}
 
+void Student::SetGPA(double gpa)
+{
+    m_GPA = gpa;
+}
 
-	void Student::SetId(int SetId)
-	{
-		m_id = SetId;
-	}
-	void Student::SetGPA(double GPA)
-	{
-		m_GPA = GPA;
-	}
-	void Student::EnrollCourse(string course)
-	{
-		courses.insert(course);
-	}
+void Student::EnrollCourse(string course)
+{
+    courses.insert(course);   // set ignores duplicates automatically
+}
 
-	int Student::GetId()
-	{
-		return m_id;
-	}
-	double Student::GetGPA()
-	{
-		return m_GPA;
-	}
-	set<string> Student::GetCourse()
-	{
-		return courses;
-	}
+int Student::GetId() const
+{
+    return m_id;
+}
 
-	void Student::display()
-	{
-		cout << "ID: " << m_id << "\n"
-			<< "Name: " << GetName() << "\n"
-			<< "GPA: " << m_GPA << "\n"
-			<< "Courses: ";
+double Student::GetGPA() const
+{
+    return m_GPA;
+}
 
-		for (const string& cours : courses)
-			cout << cours << " ";
-		cout << "\n";
+set<string> Student::GetCourse() const
+{
+    return courses;
+}
 
-	}
+void Student::display() const
+{
+    cout << "\t ----------------------------------\n";
+    cout << "\t  ID    : " << m_id << "\n";
+    cout << "\t  Name  : " << m_name << "\n";
+    cout << "\t  GPA   : " << m_GPA << "\n";
+    cout << "\t  Courses: ";
+    if (courses.empty())
+    {
+        cout << "None\n";
+    }
+    else
+    {
+        for (const string& c : courses)
+            cout << c << "  ";
+        cout << "\n";
+    }
+    cout << "\t ----------------------------------\n";
+}

@@ -7,22 +7,21 @@ using namespace std;
 
 class Person
 {
-private: 
-	string m_name;
-	string m_email;
+protected:
+    string m_name;
+    string m_email;
 
 public:
-	Person();
-	Person(string name, string email);
+    Person();
+    Person(string name, string email);
 
-	void SetName(string setName);
-	void SetEmail(string setEmail);
+    void SetName(string name);
+    void SetEmail(string email);
 
-	string GetName();
-	string GetEmail();
+    string GetName() const;
+    string GetEmail() const;
 
-	void display();
+    virtual void display() const;
 };
 
 #endif
-

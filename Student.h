@@ -1,36 +1,31 @@
 #pragma once
 #ifndef STUDENT_H_
 #define STUDENT_H_
-#include <iostream>
-#include <string>
-#include <set>
 #include "Person.h"
+#include <set>
+#include <string>
 using namespace std;
-
 
 class Student : public Person
 {
 private:
-	int m_id;
-	double m_GPA;
-	set<string> courses;
+    int m_id;
+    double m_GPA;
+    set<string> courses;
 
 public:
-	Student(int id, double, string name);
-	void SetId(int SetId);
-	void SetGPA(double GPA);
-	void EnrollCourse(string course);
+    Student();
+    Student(int id, double gpa, string name, string email = "");
 
-	int GetId();
-	double GetGPA();
-	set<string> GetCourse();
+    void SetId(int id);
+    void SetGPA(double gpa);
+    void EnrollCourse(string course);
 
-	void display();
+    int  GetId() const;
+    double GetGPA() const;
+    set<string> GetCourse() const;
 
+    void display() const override;
 };
 
-
-#endif // !STUDENT_H_
-
-
-
+#endif
