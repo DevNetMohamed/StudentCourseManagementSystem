@@ -1,29 +1,88 @@
-# Student Course Management System
+# 🎓 Student Course Management System
 
-A C++ console application for managing students and their enrolled courses, built using Object-Oriented Programming (OOP) and the Standard Template Library (STL).
+<div align="center">
 
-## Requirements
+![C++](https://img.shields.io/badge/C++-17-blue?style=for-the-badge&logo=cplusplus&logoColor=white)
+![OOP](https://img.shields.io/badge/OOP-Inheritance-green?style=for-the-badge)
+![STL](https://img.shields.io/badge/STL-map%20%7C%20set%20%7C%20vector-orange?style=for-the-badge)
+![File I/O](https://img.shields.io/badge/File%20I%2FO-fstream-purple?style=for-the-badge)
 
-- C++17 or higher
-- Any C++ compiler (g++, MSVC, Clang)
+A console-based C++ application to manage students and their courses using Object-Oriented Programming concepts.
 
-## Installation
+</div>
 
-Clone or download the project files, then compile using g++:
+---
 
-```bash
-g++ -std=c++17 -o scms main.cpp Person.cpp Student.cpp CourseManager.cpp Menu.cpp
+## 📋 Table of Contents
+
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
+- [Menu Options](#-menu-options)
+- [Database Format](#-database-format)
+- [How to Run](#-how-to-run)
+- [Notes](#-notes)
+
+---
+
+## ✨ Features
+
+- ➕ Add a new student with unique ID and GPA validation
+- ❌ Remove a student by ID
+- 🔍 Search for a student by ID
+- 📋 Display all registered students
+- 📚 Enroll a student in a course (no duplicate courses)
+- 🗂️ Show all courses for a specific student
+- 📊 Sort students by GPA (descending order)
+- 💾 Save all data to `database.txt`
+- 📂 Load data from `database.txt`
+
+---
+
+## 🏗️ Architecture
+
+```
+Person  (base class)
+└── Student  (derived class)
+        └── managed by CourseManager
+                        └── driven by Menu
 ```
 
-## Usage
+| Class | Responsibility |
+|-------|---------------|
+| `Person` | Base class — stores name & email |
+| `Student` | Derived class — adds ID, GPA, and a set of courses |
+| `CourseManager` | Core logic: CRUD operations + file I/O |
+| `Menu` | Console UI and input handling |
 
-Run the compiled program:
+---
 
-```bash
-./scms
+## 📁 Project Structure
+
+```
+Student-Course-Management-System/
+│
+├── Person.h                          # Base class declaration
+├── Person.cpp                        # Base class implementation
+│
+├── Student.h                         # Derived class declaration
+├── Student.cpp                       # Derived class implementation
+│
+├── CourseManager.h                   # Manager class declaration
+├── CourseManager.cpp                 # Manager class implementation
+│
+├── Menu.h                            # Menu class declaration
+├── Menu.cpp                          # Menu class implementation
+│
+├── StudentCourseManagementSystem.cpp # Entry point (main)
+│
+├── database.txt                      # Auto-generated persistent storage
+└── README.md
 ```
 
-You will see a menu-driven interface:
+---
+
+## 🖥️ Menu Options
 
 ```
  ================================================
@@ -40,75 +99,60 @@ You will see a menu-driven interface:
    9)  Load from File
    10) Exit
  ================================================
-   Choice:
 ```
 
-### Examples
+---
 
-```cpp
-// Add a student
-Choice: 1
-Enter Student ID  : 1001
-Enter Name        : Ali
-Enter GPA (0-4.0) : 3.8
-Student added successfully.
+## 🗄️ Database Format
 
-// Enroll in a course
-Choice: 5
-Enter Student ID  : 1001
-Enter Course name : Math
-Enrolled in Math successfully.
-
-// Save data to file
-Choice: 8
-Data saved to students.txt
-
-// Load data from file
-Choice: 9
-Data loaded from students.txt
-```
-
-### File Format
-
-Data is saved to `students.txt` automatically using the following format:
+Each student is saved as a single line in `database.txt`:
 
 ```
-1001|Ali|3.8|Math,Physics
-1002|Sara|2.5|CS101
-1003|Mohamed|3.1|Math,History
+ID|Name|Email|GPA|Course1,Course2,...
 ```
 
-## Project Structure
-
+**Example:**
 ```
-├── main.cpp              # Entry point
-├── Person.h / .cpp       # Base class (name, email)
-├── Student.h / .cpp      # Inherits Person (id, gpa, courses)
-├── CourseManager.h / .cpp# Manages all students (map + algorithms)
-├── Menu.h / .cpp         # UI layer (switch-based menu)
-└── database.txt          # Auto-generated data file
+1001|Ahmed Ali|ahmed@example.com|3.75|Math,Physics,CS101
+1002|Sara Khaled|sara@example.com|3.20|
 ```
 
-## OOP Concepts Used
+---
 
-- **Inheritance** — `Student` extends `Person`
-- **Encapsulation** — private members with getters/setters
-- **Polymorphism** — virtual `display()` overridden in `Student`
-- **STL Containers** — `map<int, Student>`, `set<string>`, `vector<Student>`
-- **STL Algorithms** — `sort()`, `find_if()` from `<algorithm>`
-- **File I/O** — `ifstream` / `ofstream` for save and load
+## 🚀 How to Run
 
-## Constraints
+### Visual Studio (Windows)
 
-- Student IDs must be unique
-- GPA must be between 0.0 and 4.0
-- Duplicate courses are ignored automatically (set)
-- Invalid input is handled gracefully
+1. Open the project folder in **Visual Studio 2019 or 2022**
+2. Make sure all `.cpp` and `.h` files are included in the project
+3. Build the solution → `Ctrl + Shift + B`
+4. Run the program → `Ctrl + F5`
 
-## Contributing
+### g++ (Linux / macOS)
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change. Please make sure to update tests as appropriate.
+```bash
+g++ -std=c++17 -o scms \
+    StudentCourseManagementSystem.cpp \
+    CourseManager.cpp Menu.cpp Student.cpp Person.cpp
 
-## License
+./scms
+```
 
-[MIT](https://choosealicense.com/licenses/mit/)
+---
+
+## 📝 Notes
+
+- Each student must have a **unique ID** — duplicates are rejected
+- GPA must be between **0.0 and 4.0**
+- A student **cannot enroll in the same course twice** (enforced by `set<string>`)
+- Data is **saved automatically** when adding or removing students
+- Use options **8 and 9** to manually save/load from `database.txt`
+- After enrolling a student in a course, use **Save (option 8)** to persist the change
+
+---
+
+<div align="center">
+
+**Developed by:** Mohamed Adel Abd ElAal &nbsp;|&nbsp; 📞 +201064178029 &nbsp;|&nbsp; 📅 March 2026
+
+</div>
